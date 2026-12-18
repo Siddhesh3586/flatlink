@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FlatLink — Turn WhatsApp Property Photos Into Beautiful Websites</title>
+<meta name="description" content="Send property photos and details through WhatsApp. FlatLink automatically creates professional property pages you can share with customers.">
+<meta property="og:title" content="FlatLink — Your Property. Your Website. Instantly.">
+<meta property="og:description" content="WhatsApp property photos in, beautiful shareable property website out.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2316A34A'/%3E%3Cpath d='M28 52 L50 30 L72 52 V74 H58 V60 H42 V74 H28 Z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">⌂</span>Flat<em>Link</em></a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="nav-cta">
+    <button class="btn ghost" data-open-auth type="button">Login</button>
+    <button class="btn primary" data-open-auth type="button">Get Started</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">WHATSAPP → AI → PROPERTY WEBSITE</p>
+      <h1>Turn WhatsApp property photos into <span>beautiful websites.</span></h1>
+      <p class="sub">Send property photos and details through WhatsApp. FlatLink automatically creates a professional property page with a shareable link — no designer, no coding, no waiting.</p>
+      <div class="hero-cta">
+        <button class="btn primary big" data-open-auth type="button">Start Free</button>
+        <a class="btn ghost big" href="#demo">See it work ↓</a>
+      </div>
+      <p class="fineprint">Free plan · 2 published properties · No card required</p>
+    </div>
+    <div class="hero-demo reveal" id="demo">
+      <div class="phone wa">
+        <div class="wa-head">💬 FlatLink Bot</div>
+        <div class="wa-msg">2 BHK Premium Flat<br>Price: ₹65 Lakh<br>Area: 850 sq ft<br>Location: Panvel, Navi Mumbai<br>Floor: 8th<br>Amenities: Parking, lift, 24/7 security<br>📷 6 photos attached</div>
+        <div class="wa-msg bot">Your property page is ready! 🎉<br><strong>2 BHK Premium Flat – Panvel</strong><br><span class="wa-link">flatlink.in/p/2bhk-panvel-a83k</span></div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="phone site">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=640&q=70&auto=format&fit=crop" alt="Premium flat living room" loading="lazy">
+        <div class="site-body">
+          <strong>2 BHK Premium Flat</strong>
+          <span>📍 Panvel, Navi Mumbai</span>
+          <b>₹65 Lakh</b>
+          <div class="site-tags"><i>850 sq ft</i><i>8th floor</i><i>Parking</i></div>
+          <span class="site-btn">Enquire on WhatsApp</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="try reveal" id="try">
+    <p class="eyebrow">TRY THE MAGIC — LIVE</p>
+    <h2>Paste a WhatsApp message, get a property page</h2>
+    <p class="sub">This is the real extraction engine running in your browser. Edit the message, add photos, and generate.</p>
+    <div class="try-grid">
+      <div class="panel">
+        <label class="field">WhatsApp message
+          <textarea id="waInput" rows="8">2 BHK Premium Flat
+Price: ₹65 Lakh
+Area: 850 sq ft
+Location: Panvel, Navi Mumbai
+Floor: 8th
+Bathrooms: 2
+Amenities: Parking, lift, 24/7 security, gym</textarea>
+        </label>
+        <label class="field">Property photos
+          <input type="file" id="photoInput" accept="image/*" multiple>
+        </label>
+        <div class="thumbs" id="thumbs"></div>
+        <button class="btn primary wide" id="generateBtn" type="button">✨ Generate property page</button>
+        <div class="extract" id="extractOut" hidden></div>
+      </div>
+      <div class="panel preview-panel">
+        <div class="preview-head"><span>Generated page preview</span><span class="pill" id="slugPill">/p/…</span></div>
+        <div id="preview"><p class="muted">Your generated property page will appear here.</p></div>
+        <div class="preview-actions">
+          <button class="btn ghost" id="copyLinkBtn" type="button">🔗 Copy shareable link</button>
+          <button class="btn ghost" id="saveBtn" type="button">💾 Save to dashboard</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="section reveal">
+    <p class="eyebrow">HOW FLATLINK WORKS</p>
+    <h2>Three steps. Zero manual work.</h2>
+    <div class="cards">
+      <article><b>01</b><h3>Send on WhatsApp</h3><p>Agent sends property photos + details to the FlatLink WhatsApp number, exactly like they already do.</p></article>
+      <article><b>02</b><h3>AI builds the page</h3><p>AI extracts price, area, location and amenities, processes photos, and generates a premium property page.</p></article>
+      <article><b>03</b><h3>Share the link</h3><p>FlatLink replies with a unique URL. Agent forwards it to customers — enquiries land back on WhatsApp.</p></article>
+    </div>
+  </section>
+
+  <section id="features" class="section reveal">
+    <p class="eyebrow">FEATURES</p>
+    <h2>Everything an agent needs</h2>
+    <div class="cards">
+      <article><b>💬</b><h3>WhatsApp automation</h3><p>Official WhatsApp Business Cloud API webhooks — photos in, property link out, automatically.</p></article>
+      <article><b>🤖</b><h3>AI extraction</h3><p>Structured property data from messy messages. Never invents prices or addresses; flags missing fields.</p></article>
+      <article><b>🏠</b><h3>Beautiful property pages</h3><p>Gallery, amenities, map directions, call & WhatsApp enquiry — mobile-first, share-ready.</p></article>
+      <article><b>📥</b><h3>Lead management</h3><p>Every enquiry tracked: new, contacted, interested, converted. No lead lost in chat history.</p></article>
+      <article><b>📊</b><h3>Analytics</h3><p>Page views, WhatsApp clicks, call clicks and shares per property.</p></article>
+      <article><b>🛡</b><h3>Secure by design</h3><p>Supabase Auth + Row Level Security. Agents see only their own properties and leads.</p></article>
+    </div>
+  </section>
+
+  <section class="section reveal" id="dashboardSection">
+    <p class="eyebrow">AGENT DASHBOARD</p>
+    <h2>Your properties & leads</h2>
+    <div class="stats">
+      <div class="stat"><strong id="statProps">0</strong><span>properties</span></div>
+      <div class="stat"><strong id="statPublished">0</strong><span>published</span></div>
+      <div class="stat"><strong id="statViews">0</strong><span>page views</span></div>
+      <div class="stat"><strong id="statLeads">0</strong><span>enquiries</span></div>
+    </div>
+    <div class="dash-grid">
+      <div>
+        <h3>My properties</h3>
+        <div id="propList" class="prop-list"><p class="muted">No properties yet — generate one above and save it.</p></div>
+      </div>
+      <div>
+        <h3>Leads & enquiries</h3>
+        <div id="leadList" class="prop-list"><p class="muted">Enquiries from your property pages will appear here.</p></div>
+        <h3 style="margin-top:22px">WhatsApp integration</h3>
+        <div class="integration">
+          <p><span class="dot amber"></span><strong>Setup required</strong></p>
+          <p class="muted">Connect the official WhatsApp Business Cloud API to receive property photos automatically. Until credentials are added, use the generator above — it runs the same extraction engine.</p>
+          <code>WHATSAPP_ACCESS_TOKEN · PHONE_NUMBER_ID · VERIFY_TOKEN</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section reveal">
+    <p class="eyebrow">PRICING</p>
+    <h2>Simple plans for every agent</h2>
+    <div class="pricing">
+      <article><h3>Free</h3><b>₹0</b><span>/month</span><ul><li>2 published properties</li><li>Basic property pages</li><li>Basic dashboard</li></ul><button class="btn ghost wide" data-plan="Free" type="button">Start free</button></article>
+      <article class="featured"><span class="badge">POPULAR</span><h3>Starter</h3><b>₹299</b><span>/month</span><ul><li>20 properties</li><li>WhatsApp automation</li><li>Basic analytics</li></ul><button class="btn primary wide" data-plan="Starter" type="button">Choose Starter</button></article>
+      <article><h3>Professional</h3><b>₹699</b><span>/month</span><ul><li>100 properties</li><li>Advanced analytics</li><li>Lead management + branding</li></ul><button class="btn ghost wide" data-plan="Professional" type="button">Choose Professional</button></article>
+      <article><h3>Business</h3><b>₹1,499</b><span>/month</span><ul><li>Unlimited properties</li><li>Team features</li><li>Priority support</li></ul><button class="btn ghost wide" data-plan="Business" type="button">Choose Business</button></article>
+    </div>
+  </section>
+
+  <section id="faq" class="section reveal">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions, answered</h2>
+    <div class="faq">
+      <details><summary>Do I need a website or technical knowledge?</summary><p>No. If you can send a WhatsApp message, you can use FlatLink. We generate and host the property page for you.</p></details>
+      <details><summary>How do customers enquire?</summary><p>Every property page has WhatsApp, call and directions buttons. WhatsApp enquiries arrive with the property name and link pre-filled.</p></details>
+      <details><summary>Is my data private?</summary><p>Yes. Each agent sees only their own properties and leads, protected by authentication and database row-level security.</p></details>
+      <details><summary>What do I need for WhatsApp automation?</summary><p>A WhatsApp Business number connected through Meta's official Cloud API. Our setup screen guides you; until then, the web generator works instantly.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>FlatLink</strong> · Your Property. Your Website. Instantly.</p>
+  <p class="muted">Phase 1 live: homepage, AI extraction engine, property page generator, dashboard & leads. WhatsApp Cloud API, Supabase auth and Razorpay connect via the included backend (worker.js + schema.sql).</p>
+</footer>
+
+<div class="modal" id="authModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Login">
+    <button class="modal-close" id="authClose" type="button" aria-label="Close">✕</button>
+    <h2>Welcome to FlatLink</h2>
+    <p class="muted">Agent login (Supabase Auth in production). For this live Phase 1, enter your name and business to open your dashboard.</p>
+    <form id="authForm">
+      <label class="field">Your name<input id="authName" required placeholder="e.g. Siddhesh"></label>
+      <label class="field">Business name<input id="authBiz" placeholder="e.g. Sid Properties"></label>
+      <label class="field">WhatsApp number<input id="authPhone" inputmode="tel" placeholder="10-digit mobile"></label>
+      <button class="btn primary wide" type="submit">Open my dashboard →</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

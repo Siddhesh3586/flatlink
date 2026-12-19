@@ -17,32 +17,40 @@ function extractProperty(text){
   const grab = re => { const m = t.match(re); return m ? m[1].trim() : null; };
 
   const bhk = grab(/(\d+(?:\.\d+)?)\s*BHK/i);
-  const priceRaw = grab(/price\s*[:\-]?\s*₹?\s*([\d.,]+)\s*(crore|cr|lakh|lac|l)?/i) || grab(/₹\s*([\d.,]+)\s*(crore|cr|lakh|lac|l)?/i);
+  const listing = /for rent|rent\s*[:\-]|monthly rent|\/month|per month/.test(lower) ? 'Rent' : 'Sale';
+  /* Price: labelled first, then ₹ amount, then a bare "85 lakh / 1.25 Cr".
+     A deposit amount is never taken as the price/rent. */
+  const withoutDeposit = t.replace(/deposit\s*[:\-]?\s*₹?\s*[\d.,]+\s*(?:crore|cr|lakh|lac|l)?/gi, '');
   let price = null, priceLabel = null;
-  if(priceRaw){
-    const m = t.match(/₹?\s*([\d.,]+)\s*(crore|cr|lakh|lac|l)\b/i);
-    if(m){
-      const num = parseFloat(m[1].replace(/,/g,''));
-      const unit = m[2].toLowerCase();
-      price = Math.round(num * (unit.startsWith('cr') ? 10000000 : 100000));
-      priceLabel = '₹' + num + ' ' + (unit.startsWith('cr') ? 'Crore' : 'Lakh');
-    } else {
-      price = parseInt(priceRaw.replace(/[.,]/g,''),10) || null;
-      priceLabel = price ? '₹' + price.toLocaleString('en-IN') : null;
-    }
+  const unitMatch = withoutDeposit.match(/(?:price|rent|₹)?\s*[:\-]?\s*₹?\s*([\d.,]+)\s*(crore|cr|lakh|lac)\b/i);
+  const plainMatch = withoutDeposit.match(/(?:price|rent)\s*[:\-]?\s*₹?\s*(\d[\d,]*)/i) || withoutDeposit.match(/₹\s*(\d[\d,]*)/);
+  if(unitMatch){
+    const num = parseFloat(unitMatch[1].replace(/,/g,''));
+    const unit = unitMatch[2].toLowerCase();
+    price = Math.round(num * (unit.startsWith('cr') ? 10000000 : 100000));
+    priceLabel = '₹' + num + ' ' + (unit.startsWith('cr') ? 'Crore' : 'Lakh');
+  } else if(plainMatch){
+    price = parseInt(plainMatch[1].replace(/,/g,''),10) || null;
+    priceLabel = price ? '₹' + price.toLocaleString('en-IN') : null;
   }
+  if(price && listing === 'Rent') priceLabel += '/month';
+  const depositRaw = grab(/deposit\s*[:\-]?\s*₹?\s*([\d.,]+)\s*(crore|cr|lakh|lac)?/i);
+  const deposit = depositRaw ? Math.round(parseFloat(depositRaw.replace(/,/g,'')) * (/deposit[^0-9]*[\d.,]+\s*(lakh|lac)/i.test(t) ? 100000 : 1)) : null;
   const area = grab(/([\d,]+)\s*(?:sq\.?\s*ft|sqft|sft)/i);
   const floor = grab(/floor\s*[:\-]?\s*(\d+)/i) || grab(/(\d+)(?:st|nd|rd|th)\s*floor/i);
   const bathrooms = grab(/bath(?:room)?s?\s*[:\-]?\s*(\d+)/i);
-  const location = grab(/location\s*[:\-]\s*(.+)/i);
+  const location = grab(/location\s*[:\-]\s*(.+)/i)
+    || grab(/\b(?:in|at)[ ]+([A-Z][A-Za-z]+(?:[ ][A-Z][A-Za-z]+)*(?:,[ ]*[A-Z][A-Za-z]+(?:[ ][A-Z][A-Za-z]+)*)?)/)
+    || (grab(/([A-Za-z]+(?:[ ][A-Za-z]+)?[ ]+sector[ ]+\d+)/i) || '').replace(/^(flat|villa|apartment|home|shop|plot)[ ]+/i,'') || null;
   const city = location && location.includes(',') ? location.split(',').pop().trim() : null;
-  const amenities = AMENITY_WORDS.filter(a => lower.includes(a))
-    .map(a => a.replace(/\b\w/g, c => c.toUpperCase()));
-  const listing = /for rent|rent\s*[:\-]|monthly rent/.test(lower) ? 'Rent' : 'Sale';
+  let amenities = AMENITY_WORDS.filter(a => lower.includes(a))
+    .map(a => a.replace(/\b\w/g, c => c.toUpperCase()).replace('Cctv','CCTV'));
+  if(amenities.includes('Swimming Pool')) amenities = amenities.filter(a => a !== 'Pool');
   const type = /villa/.test(lower) ? 'Villa' : /plot/.test(lower) ? 'Plot' : /shop|office|commercial/.test(lower) ? 'Commercial' : 'Flat';
   const furnishing = /fully furnished/.test(lower) ? 'Fully Furnished' : /semi furnished/.test(lower) ? 'Semi Furnished' : /unfurnished/.test(lower) ? 'Unfurnished' : null;
   const titleLine = lines.find(l => /bhk|flat|villa|apartment|home|shop|plot/i.test(l) && !/price|area|location/i.test(l));
-  const title = titleLine ? titleLine.replace(/[*_]/g,'') : (bhk ? bhk + ' BHK ' + type : 'Property for ' + listing);
+  let title = titleLine ? titleLine.replace(/[*_]/g,'').replace(/^(urgent sale|for sale|for rent|sale|rent)\s*[!:.\-]*/i,'').trim() : (bhk ? bhk + ' BHK ' + type : 'Property for ' + listing);
+  if(title.length > 60) title = (bhk ? bhk + ' BHK ' + type : title.slice(0,57).trim() + '…') + (location ? ' — ' + location.replace(/\b\w/g, c => c.toUpperCase()) : '');
   const missing = [];
   if(!price) missing.push('price');
   if(!location) missing.push('location');
@@ -56,7 +64,7 @@ function extractProperty(text){
   descParts.push('Contact the agent on WhatsApp for a site visit.');
   return {
     title, description: descParts.join(' '), property_type: type, listing_type: listing,
-    price, price_label: priceLabel, bedrooms: bhk ? Number(bhk) : null,
+    price, price_label: priceLabel, deposit, bedrooms: bhk ? Number(bhk) : null,
     bathrooms: bathrooms ? Number(bathrooms) : null,
     carpet_area: area ? Number(area.replace(/,/g,'')) : null,
     location: location || '', city: city || '', floor: floor ? Number(floor) : null,

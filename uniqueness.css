@@ -1,0 +1,23 @@
+/* UNIQUE IDENTITY: WhatsApp Chat Becomes Property Page — chat bubbles vs sharp listing cards. */
+:root{--green:#128c4a;--green-d:#0b6b38;--bg:#eef7f0;--white:#fff;--ink:#10231a;--muted:#55705f;--line:#cfe5d6;--shadow:0 16px 38px rgba(11,107,56,.14)}
+body{background:#eef7f0;background-image:radial-gradient(rgba(18,140,74,.14) 1.2px,transparent 1.3px);background-size:22px 22px;font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif}
+.nav{background:#fffffff0;backdrop-filter:none;border-bottom:3px solid #128c4a}
+.logo-mark{border-radius:50% 50% 50% 6px;background:#128c4a;box-shadow:none}
+.btn{border-radius:999px}
+.btn.primary{background:#128c4a;box-shadow:0 8px 0 #0b6b38}
+.btn.primary:active{transform:translateY(4px);box-shadow:0 4px 0 #0b6b38}
+.hero{padding-top:42px}
+.eyebrow{display:inline-block;background:#dcf8c6;color:#0b6b38;padding:7px 12px;border-radius:14px 14px 14px 3px;letter-spacing:.08em}
+h1{letter-spacing:-.035em}
+h1 span{color:#128c4a;background:linear-gradient(transparent 62%,#b9f0c9 62%)}
+.phone{border-radius:26px;border:3px solid #10231a;box-shadow:8px 8px 0 rgba(16,35,26,.16)}
+.phone.wa{background:#e5ddd5;background-image:radial-gradient(rgba(11,107,56,.12) 1px,transparent 1.2px);background-size:16px 16px}
+.wa-msg{border-radius:14px 14px 14px 3px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.wa-msg.bot{border-radius:14px 14px 3px 14px;background:#dcf8c6}
+.phone.site{border-radius:8px;transform:rotate(1.2deg)}
+.arrow{color:#128c4a;font-weight:900}
+.panel,.price-card,.feature-card,.card{border-radius:8px!important;border:1.5px solid #10231a;box-shadow:5px 5px 0 rgba(18,140,74,.18)}
+.pill{border-radius:999px;background:#dcf8c6;color:#0b6b38}
+input,textarea,select{border-radius:12px!important}
+@media(max-width:760px){.phone.site{transform:none}.hero{padding-top:28px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
